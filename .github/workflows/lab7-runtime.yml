@@ -22,6 +22,10 @@ jobs:
           curl -fsSLO https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-linux-amd64.sha256
           echo "$(cat minikube-linux-amd64.sha256)  minikube-linux-amd64" | sha256sum -c -
           sudo install minikube-linux-amd64 /usr/local/bin/minikube
+          curl -fsSLo kubectl https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl
+          curl -fsSLo kubectl.sha256 https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          sudo install kubectl /usr/local/bin/kubectl
           minikube start --driver=docker --container-runtime=containerd --kubernetes-version=v1.35.0 --memory=4096 --cpus=2
           helm version --short
       - name: 5.1 Install Falco through Helm

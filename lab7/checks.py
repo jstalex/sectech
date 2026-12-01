@@ -43,6 +43,7 @@ def await_rule(name,start,pod=None):
     print(json.dumps(events(start)[-10:],indent=2));raise AssertionError('No matching event: '+name)
 
 def status():
+    k('rollout','status','daemonset/falco','-n','falco','--timeout=360s')
     run('uname','-r');run('minikube','version');run('helm','version','--short')
     k('get','daemonset','-n','falco');k('get','pods','-n','falco');k('exec','-n','falco','daemonset/falco','-c','falco','--','falco','--version')
     k('apply','-f',str(R/'apps.yaml'));k('wait','--for=condition=Ready','pod','--all','--timeout=240s');k('get','pods','-o','wide');time.sleep(10)
