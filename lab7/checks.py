@@ -9,7 +9,7 @@ def run(*args,show=True,ok=True):
 
 def k(*a,**kw):return run('kubectl',*a,**kw)
 def ex(pod,*a,**kw):return k('exec',pod,'--',*a,**kw)
-def since():return (datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(seconds=1)).isoformat().replace('+00:00','Z')
+def since():return datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')
 def events(start=None):
     a=['logs','-n','falco','-l','app.kubernetes.io/name=falco','-c','falco','--tail=-1']
     if start:a+=['--since-time',start]
