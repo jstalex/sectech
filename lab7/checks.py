@@ -17,7 +17,9 @@ def events(start=None):
     for line in raw.splitlines():
         try:j=json.loads(line)
         except ValueError:continue
-        if 'rule' in j:items.append(j)
+        if 'rule' in j:
+            if start and datetime.datetime.fromisoformat(j['time'].replace('Z','+00:00')) < datetime.datetime.fromisoformat(start.replace('Z','+00:00')):continue
+            items.append(j)
     return items
 
 def passed(label,good=True):

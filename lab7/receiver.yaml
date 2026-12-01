@@ -19,6 +19,7 @@ metadata:
   labels:
     app: webhook-receiver
 spec:
+  serviceAccountName: lab7-receiver
   containers:
   - name: receiver
     image: python:3.13-alpine

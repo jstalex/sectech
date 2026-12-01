@@ -31,6 +31,7 @@ jobs:
       - name: 5.1 Install Falco through Helm
         run: |
           kubectl create namespace falco
+          kubectl create serviceaccount lab7-receiver -n falco
           kubectl apply -f lab7/receiver.yaml
           kubectl wait --for=condition=Ready pod/webhook-receiver -n falco --timeout=240s
           helm repo add falcosecurity https://falcosecurity.github.io/charts
