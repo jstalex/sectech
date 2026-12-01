@@ -1,0 +1,63 @@
+name: Lab7 Runtime Security
+on:
+  pull_request:
+    paths: ['lab7/**', '.github/workflows/lab7-runtime.yml']
+permissions:
+  contents: read
+jobs:
+  runtime-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install minikube and start Kubernetes
+        run: |
+          set -euxo pipefail
+          mkdir -p lab7/evidence /tmp/lab7-tools
+          cd /tmp/lab7-tools
+          curl -fsSLO https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-linux-amd64
+          curl -fsSLO https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-linux-amd64.sha256
+          echo "$(cat minikube-linux-amd64.sha256)  minikube-linux-amd64" | sha256sum -c -
+          sudo install minikube-linux-amd64 /usr/local/bin/minikube
+          minikube start --driver=docker --container-runtime=containerd --kubernetes-version=v1.35.0 --memory=4096 --cpus=2
+          helm version --short
+      - name: 5.1 Install Falco through Helm
+        run: |
+          kubectl create namespace falco
+          kubectl apply -f lab7/receiver.yaml
+          kubectl wait --for=condition=Ready pod/webhook-receiver -n falco --timeout=240s
+          helm repo add falcosecurity https://falcosecurity.github.io/charts
+          helm repo update
+          helm install falco falcosecurity/falco --version 8.0.5 -n falco -f lab7/values.yaml --wait --timeout 7m
+          python3 -u lab7/checks.py status | tee lab7/evidence/status.log
+      - name: 5.1 Sensitive file shell and etc write
+        run: python3 -u lab7/checks.py baseline | tee lab7/evidence/baseline.log
+      - name: 5.1 Custom curl and wget rule
+        run: python3 -u lab7/checks.py tools | tee lab7/evidence/tools.log
+      - name: 5.2 Falcosidekick test webhook delivery
+        run: python3 -u lab7/checks.py receiver | tee lab7/evidence/receiver.log
+      - name: 5.2 External IP connection rule
+        run: python3 -u lab7/checks.py external | tee lab7/evidence/external.log
+      - name: 5.2 Network only rule filtering
+        run: python3 -u lab7/checks.py filtering | tee lab7/evidence/filtering.log
+      - name: 5.2 Trusted image macro
+        run: python3 -u lab7/checks.py trusted | tee lab7/evidence/trusted.log
+      - name: Save results
+        if: always()
+        run: |
+          python3 -u lab7/checks.py collect | tee lab7/evidence/result.log || true
+          kubectl get pods -A -o wide >lab7/evidence/pods.txt || true
+          kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=-1 >lab7/evidence/falco-final.log 2>&1 || true
+          kubectl logs -n falco -l app.kubernetes.io/name=falco --all-containers=true --tail=80 >lab7/evidence/falco-diagnostic.log 2>&1 || true
+          kubectl describe pods -n falco >lab7/evidence/describe.txt || true
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: lab7-results
+          path: lab7/evidence
+      - name: Clean up test cluster
+        if: always()
+        run: minikube delete

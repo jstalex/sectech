@@ -1,0 +1,5 @@
+falco:
+  rules:
+    - disable: {rule: '*'}
+    - enable: {tag: network}
+    - disable: {tag: filesystem}

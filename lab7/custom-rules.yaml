@@ -1,0 +1,35 @@
+- list: lab7_trusted_repositories
+  items: [docker.io/library/nginx, docker.io/library/alpine, nginx, alpine]
+- macro: lab7_trusted_image
+  condition: (container.image.repository in (lab7_trusted_repositories))
+- rule: Lab7 Write below etc
+  desc: Detect a file opened for writing below /etc in a container
+  condition: >
+    evt.type in (open, openat, openat2) and evt.is_open_write=true
+    and fd.typechar=f and fd.num>=0 and fd.name startswith /etc/
+    and container.id != host
+  output: >
+    File below etc opened for writing (file=%fd.name process=%proc.name
+    command=%proc.cmdline container_id=%container.id pod=%k8s.pod.name)
+  priority: WARNING
+  tags: [filesystem, lab7]
+- rule: Lab7 Curl or Wget in Container
+  desc: Detect curl or wget execution in containers
+  condition: >
+    spawned_process and container and proc.name in (curl, wget)
+  output: >
+    Network tool executed (process=%proc.name command=%proc.cmdline
+    image=%container.image.repository pod=%k8s.pod.name container_id=%container.id)
+  priority: WARNING
+  tags: [network, lab7]
+- rule: Lab7 External IP Connection
+  desc: Detect connection attempts to public IP addresses
+  condition: >
+    evt.type=connect and container and fd.type in (ipv4, ipv6)
+    and not fd.rnet in (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16,
+    127.0.0.0/8, 169.254.0.0/16, 0.0.0.0/8, ::1/128, fc00::/7, fe80::/10)
+  output: >
+    External connection attempted (remote=%fd.rip port=%fd.rport
+    result=%evt.res process=%proc.name pod=%k8s.pod.name container_id=%container.id)
+  priority: WARNING
+  tags: [network, lab7]

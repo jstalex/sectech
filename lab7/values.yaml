@@ -1,0 +1,25 @@
+driver:
+  kind: modern_ebpf
+falcoctl:
+  artifact:
+    follow:
+      enabled: false
+falco:
+  json_output: true
+  json_include_tags_property: true
+  rule_matching: all
+  buffered_outputs: false
+  priority: debug
+  syscall_event_drops:
+    actions:
+    - log
+falcosidekick:
+  enabled: true
+  replicaCount: 1
+  config:
+    slack:
+      webhookurl: http://webhook-receiver.falco.svc.cluster.local:8080/slack
+      minimumpriority: notice
+customRules:
+  lab7-rules.yaml: "- list: lab7_trusted_repositories\n  items: [docker.io/library/nginx, docker.io/library/alpine, nginx, alpine]\n- macro: lab7_trusted_image\n  condition: (container.image.repository in (lab7_trusted_repositories))\n- rule: Lab7 Write below etc\n  desc: Detect a file opened for writing below /etc in a container\n  condition: >\n    evt.type in (open, openat, openat2) and evt.is_open_write=true\n    and fd.typechar=f and fd.num>=0 and fd.name startswith /etc/\n    and container.id != host\n  output: >\n    File below etc opened for writing (file=%fd.name process=%proc.name\n    command=%proc.cmdline container_id=%container.id pod=%k8s.pod.name)\n  priority: WARNING\n  tags: [filesystem, lab7]\n- rule: Lab7 Curl or Wget in Container\n  desc: Detect curl or wget execution in containers\n  condition: >\n    spawned_process and container and proc.name in (curl, wget)\n  output: >\n    Network tool executed (process=%proc.name command=%proc.cmdline\n    image=%container.image.repository\
+    \ pod=%k8s.pod.name container_id=%container.id)\n  priority: WARNING\n  tags: [network, lab7]\n- rule: Lab7 External IP Connection\n  desc: Detect connection attempts to public IP addresses\n  condition: >\n    evt.type=connect and container and fd.type in (ipv4, ipv6)\n    and not fd.rnet in (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16,\n    127.0.0.0/8, 169.254.0.0/16, 0.0.0.0/8, ::1/128, fc00::/7, fe80::/10)\n  output: >\n    External connection attempted (remote=%fd.rip port=%fd.rport\n    result=%evt.res process=%proc.name pod=%k8s.pod.name container_id=%container.id)\n  priority: WARNING\n  tags: [network, lab7]\n"
