@@ -1,10 +1,10 @@
 customRules:
   z-trusted.yaml: |-
     - rule: Lab7 Curl or Wget in Container
-      condition: not lab7_trusted_image
+      condition: and not lab7_trusted_image
       override:
         condition: append
     - rule: Lab7 External IP Connection
-      condition: not lab7_trusted_image
+      condition: and not lab7_trusted_image
       override:
         condition: append
