@@ -103,7 +103,7 @@ def receiver():
     k('logs','-n','falco','-l','app.kubernetes.io/name=falcosidekick','--tail=8')
 
 def reload(values):
-    run('helm','upgrade','falco','falcosecurity/falco','--version','8.0.5','-n','falco','--reuse-values','-f',str(R/values),'--wait','--timeout','5m')
+    run('helm','upgrade','falco','falcosecurity/falco','--version','9.2.2','-n','falco','--reuse-values','-f',str(R/values),'--wait','--timeout','5m')
     k('rollout','restart','daemonset/falco','-n','falco');k('rollout','status','daemonset/falco','-n','falco','--timeout=240s');time.sleep(8)
 
 def filtering():
