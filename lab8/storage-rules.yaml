@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: waf-audit
+  namespace: ingress-nginx
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 64Mi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: modsecurity-custom-rules
+  namespace: ingress-nginx
+data:
+  custom-rules.conf: "# Discovery applies only to the separate Ingress host.\nSecRule REQUEST_HEADERS:Host \"@streq discovery.local\" \"id:100001,phase:1,pass,nolog,ctl:ruleEngine=DetectionOnly\"\n# Trust the actual client address, not the X-Forwarded-For header.\nSecRule REQUEST_HEADERS:Host \"@streq allow.local\" \"id:100002,phase:1,pass,nolog,chain\"\n  SecRule REMOTE_ADDR \"@ipMatch 10.244.0.0/16\" \"ctl:ruleEngine=DetectionOnly\"\nSecRule ARGS:debug \"@streq true\" \"id:100008,phase:2,deny,status:403,log,msg:'Debug Parameter Detected'\"\n# Block POST with absent Content-Type.\nSecRule REQUEST_METHOD \"@streq POST\" \"id:100020,phase:1,deny,status:403,log,msg:'POST Content-Type missing',chain\"\n  SecRule &REQUEST_HEADERS:Content-Type \"@eq 0\"\n# Accept application/json with optional media type parameters.\nSecRule REQUEST_METHOD \"@streq POST\" \"id:100021,phase:1,deny,status:403,log,msg:'POST requires application/json',chain\"\n  SecRule REQUEST_HEADERS:Content-Type \"!@rx (?i)^application/json(?:\\\
+    s*;.*)?$\"\n"

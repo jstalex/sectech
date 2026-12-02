@@ -1,0 +1,19 @@
+apiVersion: extensions.istio.io/v1alpha1
+kind: WasmPlugin
+metadata:
+  name: coraza-waf
+  namespace: istio-system
+spec:
+  selector:
+    matchLabels:
+      istio: ingressgateway
+  url: oci://ghcr.io/corazawaf/coraza-proxy-wasm:0.6.0
+  phase: AUTHN
+  pluginConfig:
+    directives_map:
+      default:
+      - SecRuleEngine On
+      - SecRequestBodyAccess On
+      - SecRule REQUEST_HEADERS:x-user-type "@streq baned" "id:101,phase:1,t:lowercase,deny,status:403,log,msg:'denied by header'"
+      - SecRule ARGS:debug "@streq true" "id:100008,phase:2,deny,status:403,log,msg:'Debug Parameter Detected'"
+    default_directives: default
