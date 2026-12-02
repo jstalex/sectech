@@ -1,0 +1,65 @@
+controller:
+  replicaCount: 1
+  updateStrategy:
+    type: Recreate
+  service:
+    type: NodePort
+    externalTrafficPolicy: Local
+  config:
+    enable-modsecurity: 'true'
+    enable-owasp-modsecurity-crs: 'false'
+    use-forwarded-headers: 'false'
+    modsecurity-snippet: 'Include /etc/nginx/modsecurity/modsecurity.conf
+
+      SecRuleEngine On
+
+      SecRequestBodyAccess On
+
+      SecAuditEngine On
+
+      SecAuditLogType Serial
+
+      SecAuditLogFormat JSON
+
+      SecAuditLogParts ABIJDEFHZ
+
+      SecAuditLog /var/log/audit/modsec_audit.log
+
+      Include /etc/nginx/custom-rules/custom-rules.conf
+
+      Include /etc/nginx/owasp-modsecurity-crs/nginx-modsecurity.conf
+
+      '
+  extraVolumes:
+  - name: custom-rules
+    configMap:
+      name: modsecurity-custom-rules
+  - name: audit
+    persistentVolumeClaim:
+      claimName: waf-audit
+  extraVolumeMounts:
+  - name: custom-rules
+    mountPath: /etc/nginx/custom-rules
+    readOnly: true
+  - name: audit
+    mountPath: /var/log/audit
+  extraInitContainers:
+  - name: audit-permissions
+    image: busybox:1.37.0
+    command:
+    - sh
+    - -c
+    - chown 101:82 /audit && chmod 0770 /audit
+    securityContext:
+      runAsUser: 0
+      runAsNonRoot: false
+    volumeMounts:
+    - name: audit
+      mountPath: /audit
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 512Mi

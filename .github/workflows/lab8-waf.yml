@@ -1,0 +1,82 @@
+name: Lab8 Web Application Firewall
+on:
+  push:
+    branches: [lab8-waf-security]
+    paths: ['lab8/**', '.github/workflows/lab8-waf.yml']
+  pull_request:
+    paths: ['lab8/**', '.github/workflows/lab8-waf.yml']
+concurrency:
+  group: lab8-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  waf-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install tools and start Kubernetes
+        run: |
+          set -euxo pipefail
+          mkdir -p lab8/evidence /tmp/lab8-tools
+          cd /tmp/lab8-tools
+          curl -fsSLO https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-linux-amd64
+          curl -fsSLO https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-linux-amd64.sha256
+          echo "$(cat minikube-linux-amd64.sha256)  minikube-linux-amd64" | sha256sum -c -
+          sudo install minikube-linux-amd64 /usr/local/bin/minikube
+          curl -fsSLo kubectl https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl
+          curl -fsSLo kubectl.sha256 https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          sudo install kubectl /usr/local/bin/kubectl
+          curl -fsSLO https://github.com/istio/istio/releases/download/1.32.0/istio-1.32.0-linux-amd64.tar.gz
+          curl -fsSLO https://github.com/istio/istio/releases/download/1.32.0/istio-1.32.0-linux-amd64.tar.gz.sha256
+          sha256sum -c istio-1.32.0-linux-amd64.tar.gz.sha256
+          tar xzf istio-1.32.0-linux-amd64.tar.gz
+          sudo install istio-1.32.0/bin/istioctl /usr/local/bin/istioctl
+          minikube start --driver=docker --container-runtime=containerd --kubernetes-version=v1.35.0 --memory=4096 --cpus=2
+          kubectl get nodes
+      - name: 8.1 Install NGINX WAF and httpbin
+        run: |
+          kubectl create namespace ingress-nginx
+          kubectl apply -f lab8/storage-rules.yaml
+          helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+          helm repo update
+          helm install ingress-nginx ingress-nginx/ingress-nginx --version 4.15.1 -n ingress-nginx -f lab8/nginx-values.yaml --wait --timeout 3m
+          python3 -u lab8/checks.py install | tee lab8/evidence/install.log
+      - name: 8.1 OWASP CRS traversal SQLi and XSS
+        run: python3 -u lab8/checks.py crs | tee lab8/evidence/crs.log
+      - name: 8.1 Custom debug parameter rule
+        run: python3 -u lab8/checks.py debug | tee lab8/evidence/debug.log
+      - name: 8.2 DetectionOnly for one Ingress
+        run: python3 -u lab8/checks.py detection | tee lab8/evidence/detection.log
+      - name: 8.2 POST requires application json
+        run: python3 -u lab8/checks.py api | tee lab8/evidence/api.log
+      - name: 8.2 Internal IP allowlist
+        run: python3 -u lab8/checks.py allowlist | tee lab8/evidence/allowlist.log
+      - name: 8.2 Audit volume persistence
+        run: python3 -u lab8/checks.py volume | tee lab8/evidence/volume.log
+      - name: 8.2 Install Istio and test gateway
+        run: python3 -u lab8/checks.py istio | tee lab8/evidence/istio.log
+      - name: 8.2 Coraza WasmPlugin
+        run: python3 -u lab8/checks.py coraza | tee lab8/evidence/coraza-tests.log
+      - name: Save results and diagnostics
+        if: always()
+        run: |
+          python3 -u lab8/checks.py collect | tee lab8/evidence/result.log || true
+          kubectl get pods -A -o wide >lab8/evidence/pods.txt || true
+          kubectl describe pods -n ingress-nginx >lab8/evidence/describe-nginx.txt || true
+          kubectl logs -n ingress-nginx deploy/ingress-nginx-controller --tail=120 >lab8/evidence/nginx.log 2>&1 || true
+          kubectl get cm ingress-nginx-controller -n ingress-nginx -o yaml >lab8/evidence/config.yaml || true
+          kubectl logs -n istio-system deploy/istio-ingressgateway --tail=100 >lab8/evidence/envoy.log 2>&1 || true
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: lab8-results
+          path: lab8/evidence
+      - name: Remove test cluster
+        if: always()
+        run: minikube delete
