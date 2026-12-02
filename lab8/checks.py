@@ -29,7 +29,7 @@ def request(label,path='/get',host='httpbin.local',method='GET',headers=(),data=
  print('$ '+shlex.join(cmd),flush=True);print(out.strip(),flush=True);passed(label,f'HTTP {expect}' in out)
  return out
 
-def audit_raw():return k('exec','-n','ingress-nginx','deploy/ingress-nginx-controller','--','cat','/var/log/audit/modsec_audit.log',show=False)
+def audit_raw():return k('exec','-n','ingress-nginx','deploy/ingress-nginx-controller','-c','controller','--','cat','/var/log/audit/modsec_audit.log',show=False)
 def audit_objects(raw):
  out=[];decoder=json.JSONDecoder();s=raw.strip()
  while s:
