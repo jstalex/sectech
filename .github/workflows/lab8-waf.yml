@@ -1,7 +1,13 @@
 name: Lab8 Web Application Firewall
 on:
+  push:
+    branches: [lab8-waf-security]
+    paths: ['lab8/**', '.github/workflows/lab8-waf.yml']
   pull_request:
     paths: ['lab8/**', '.github/workflows/lab8-waf.yml']
+concurrency:
+  group: lab8-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
