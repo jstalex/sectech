@@ -45,7 +45,7 @@ jobs:
           kubectl apply -f lab8/storage-rules.yaml
           helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
           helm repo update
-          helm install ingress-nginx ingress-nginx/ingress-nginx --version 4.15.1 -n ingress-nginx -f lab8/nginx-values.yaml --wait --timeout 7m
+          helm install ingress-nginx ingress-nginx/ingress-nginx --version 4.15.1 -n ingress-nginx -f lab8/nginx-values.yaml --wait --timeout 3m
           python3 -u lab8/checks.py install | tee lab8/evidence/install.log
       - name: 8.1 OWASP CRS traversal SQLi and XSS
         run: python3 -u lab8/checks.py crs | tee lab8/evidence/crs.log
