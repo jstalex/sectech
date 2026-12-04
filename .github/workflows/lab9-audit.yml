@@ -56,6 +56,9 @@ jobs:
         run: |
           kubectl get pods -A -o wide >lab9/evidence/pods.txt || true
           minikube ssh -- 'sudo crictl ps -a' >lab9/evidence/containers.txt || true
+          minikube ssh -- "sudo journalctl -u kubelet --no-pager -n 60" >lab9/evidence/kubelet-journal.txt || true
+          minikube ssh -- "sudo crictl ps -a --name kube-controller-manager -q | head -1 | xargs -r sudo crictl logs" >lab9/evidence/controller-manager.log || true
+          kubectl describe pods -n kube-system >lab9/evidence/describe-pods.txt || true
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

@@ -34,7 +34,7 @@ def write_node(path,obj,backup_first=True):
  if backup_first:backup(path)
  p=E/('patched-'+pathlib.Path(path).name);p.write_text(yaml.safe_dump(obj,sort_keys=False))
  run('minikube','cp',str(p),'/tmp/lab9-'+p.name,show=False)
- ssh('sudo install -o root -g root -m 600 /tmp/lab9-'+p.name+' '+shlex.quote(path))
+ ssh('sudo install -o root -g root -m 600 /tmp/lab9-'+p.name+' /etc/kubernetes/.lab9-new && sudo mv /etc/kubernetes/.lab9-new '+shlex.quote(path))
 def read_node(path):return yaml.safe_load(ssh('sudo cat '+shlex.quote(path),show=False))
 def patch_flags(component,flags,probes=False):
  path='/etc/kubernetes/manifests/'+component+'.yaml';j=read_node(path);c=j['spec']['containers'][0]
@@ -48,14 +48,15 @@ def patch_flags(component,flags,probes=False):
  print(component+': '+', '.join(flags),flush=True)
 def healthy():
  for _ in range(90):
-  out=run('kubectl','get','--raw=/readyz',show=False,check=False)
+  out=run('kubectl','get','--raw=/readyz','--request-timeout=5s',show=False,check=False)
   if out.strip()=='ok':break
   time.sleep(2)
  passed('API readyz authenticated request succeeds',out.strip()=='ok')
  run('kubectl','wait','node/minikube','--for=condition=Ready','--timeout=180s')
+ run('kubectl','wait','pod','-l','tier=control-plane','-n','kube-system','--for=condition=Ready','--timeout=240s')
  run('kubectl','get','pods','-n','kube-system')
 def setup():
- run('minikube','version');run('kubectl','get','nodes','-o','wide')
+ run('minikube','version');healthy();run('kubectl','get','nodes','-o','wide')
  ssh('sudo /usr/local/bin/kube-bench version');ssh('ls /etc/kube-bench/cfg/cis-1.10')
  passed('kube-bench installed on cluster node')
 def baseline():
@@ -69,10 +70,10 @@ def anonymous():
  passed('API process has anonymous-auth=false','--anonymous-auth=false' in current)
  ip=run('minikube','ip',show=False).strip();status=run('curl','-k','-s','-o','/dev/null','-w','%{http_code}',f'https://{ip}:8443/api')
  passed('unauthenticated API request rejected with 401',status.strip()=='401')
- print('1.2.1 remains WARN because CIS marks it Manual; runtime setting verified separately.',flush=True)
+ print('1.2.1 result: '+results(j)[0]['status']+'; runtime flag and HTTP 401 independently verified.',flush=True)
 def profiling():
  for c in ['kube-apiserver','kube-controller-manager','kube-scheduler']:patch_flags(c,['--profiling=false'])
- time.sleep(30);healthy();j=scan('profiling','master','1.2.15,1.3.2,1.4.1');rows=selected(j,['1.2.15','1.3.2','1.4.1'])
+ time.sleep(45);healthy();j=scan('profiling','master','1.2.15,1.3.2,1.4.1');rows=selected(j,['1.2.15','1.3.2','1.4.1'])
  passed('all three profiling controls PASS',all(rows[i]['status']=='PASS' for i in ['1.2.15','1.3.2','1.4.1']))
 def audit():
  ssh('sudo mkdir -p /var/log/apiserver && sudo chmod 700 /var/log/apiserver')
