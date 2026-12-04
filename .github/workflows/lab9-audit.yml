@@ -1,0 +1,69 @@
+name: Lab9 Kubernetes Configuration Audit
+on:
+  push:
+    branches: [lab9-kube-bench]
+    paths: ['lab9/**', '.github/workflows/lab9-audit.yml']
+permissions:
+  contents: read
+concurrency:
+  group: lab9-${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  configuration-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install tools and start Kubernetes
+        run: |
+          set -euxo pipefail
+          mkdir -p lab9/evidence /tmp/lab9-tools
+          cd /tmp/lab9-tools
+          curl -fsSLO https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-linux-amd64
+          curl -fsSLO https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-linux-amd64.sha256
+          echo "$(cat minikube-linux-amd64.sha256)  minikube-linux-amd64" | sha256sum -c -
+          sudo install minikube-linux-amd64 /usr/local/bin/minikube
+          curl -fsSLo kubectl https://dl.k8s.io/release/v1.31.0/bin/linux/amd64/kubectl
+          curl -fsSLo kubectl.sha256 https://dl.k8s.io/release/v1.31.0/bin/linux/amd64/kubectl.sha256
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          sudo install kubectl /usr/local/bin/kubectl
+          curl -fsSLo kube-bench.tgz https://github.com/aquasecurity/kube-bench/releases/download/v0.10.7/kube-bench_0.10.7_linux_amd64.tar.gz
+          echo '45b67fbe61614b9fd85ac2d029b19379775b2b7e26b5a5f08531cb21c86aa8e3  kube-bench.tgz' | sha256sum -c -
+          minikube start --driver=docker --container-runtime=containerd --kubernetes-version=v1.31.0 --memory=4096 --cpus=2
+          minikube cp kube-bench.tgz /tmp/kube-bench.tgz
+          minikube ssh -- 'sudo mkdir -p /etc/kube-bench && sudo tar -xzf /tmp/kube-bench.tgz -C /etc/kube-bench && sudo install /etc/kube-bench/kube-bench /usr/local/bin/kube-bench'
+      - name: 5.1 Install kube-bench on control plane
+        run: python3 -u lab9/checks.py setup | tee lab9/evidence/setup.log
+      - name: 5.1 Full baseline audit and three FAIL findings
+        run: python3 -u lab9/checks.py baseline | tee lab9/evidence/baseline.log
+      - name: 5.1 Disable anonymous authentication
+        run: python3 -u lab9/checks.py anonymous | tee lab9/evidence/anonymous.log
+      - name: 5.1 Disable profiling on control plane
+        run: python3 -u lab9/checks.py profiling | tee lab9/evidence/profiling.log
+      - name: 5.2 API server audit logs
+        run: python3 -u lab9/checks.py audit | tee lab9/evidence/audit.log
+      - name: 5.2 Kubelet Webhook authentication and authorization
+        run: python3 -u lab9/checks.py kubelet | tee lab9/evidence/kubelet.log
+      - name: 5.2 Final audit and CI regression gate
+        run: python3 -u lab9/checks.py final | tee lab9/evidence/final.log
+      - name: 5.2 Generate HTML report
+        run: python3 -u lab9/html_report.py | tee lab9/evidence/html.log
+      - name: Save diagnostic state
+        if: always()
+        run: |
+          kubectl get pods -A -o wide >lab9/evidence/pods.txt || true
+          minikube ssh -- 'sudo crictl ps -a' >lab9/evidence/containers.txt || true
+          minikube ssh -- "sudo journalctl -u kubelet --no-pager -n 60" >lab9/evidence/kubelet-journal.txt || true
+          minikube ssh -- "sudo crictl ps -a --name kube-controller-manager -q | head -1 | xargs -r sudo crictl logs" >lab9/evidence/controller-manager.log || true
+          kubectl describe pods -n kube-system >lab9/evidence/describe-pods.txt || true
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: lab9-results
+          path: lab9/evidence
+      - name: Remove test cluster
+        if: always()
+        run: minikube delete
