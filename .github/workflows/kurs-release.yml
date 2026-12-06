@@ -23,6 +23,6 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: jstalex/sectech/.github/workflows/kurs-builder.yml@8c9c7f311fa02129fd61493b26825e510bacd192
+    uses: jstalex/sectech/.github/workflows/kurs-builder.yml@c5bc42dba6d212067efd1de3641cb0de846fe1e9
     with:
       service: ${{ matrix.service }}
