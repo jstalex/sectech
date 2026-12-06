@@ -1,5 +1,7 @@
-import os,pathlib,subprocess,json,time,ssl,urllib.request,urllib.error,urllib.parse,yaml
-r=pathlib.Path(__file__).resolve().parents[1];env=dict(os.environ,MINIKUBE_HOME=str(r/'.private/minikube'),KUBECONFIG=str(r/'.private/kubeconfig-course'));e=r/'evidence/20261206-stage07-verification';e.mkdir(exist_ok=True);k=['kubectl','--context=kurs-go'];checks=[]
+import argparse,re,os,pathlib,subprocess,json,time,ssl,urllib.request,urllib.error,urllib.parse,yaml
+args=argparse.ArgumentParser();args.add_argument('--run',required=True);args=args.parse_args()
+if not re.fullmatch(r'[A-Za-z0-9_.-]+',args.run):raise SystemExit('invalid run')
+r=pathlib.Path(__file__).resolve().parents[1];env=dict(os.environ,MINIKUBE_HOME=str(r/'.private/minikube'),KUBECONFIG=str(r/'.private/kubeconfig-course'));e=r/'evidence'/args.run;e.mkdir(parents=True,exist_ok=False);k=['kubectl','--context=kurs-go'];checks=[]
 def run(label,cmd,expected=0):
  q=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=120)
  (e/(label+'.stdout.log')).write_text(q.stdout);(e/(label+'.stderr.log')).write_text(q.stderr)
@@ -36,4 +38,12 @@ try:
  (e/'prometheus-targets.json').write_text(json.dumps(targets,indent=2)+'\n')
 finally:
  pf.terminate();pf.communicate(timeout=10)
+(e/'checks.json').write_text(json.dumps({'passed':all(c['passed'] for c in checks),'checks':checks},indent=2)+'\n')
+
+run('audited-configmap-request',k+['get','configmap','gateway-routing','-n','kurs','-o','name'])
+raw=run('real-audit-log',['minikube','-p','kurs-go','ssh','--','sudo tail -n 500 /var/log/kurs-apiserver/audit.log'])
+events=[json.loads(line) for line in raw.splitlines() if line.startswith('{')]
+event=next(v for v in reversed(events) if '/namespaces/kurs/configmaps/gateway-routing' in v.get('requestURI','') and v.get('stage')=='ResponseComplete')
+check('real Metadata audit Event for course ConfigMap',event['responseStatus']['code']==200 and 'requestObject' not in event)
+(e/'audit-event.json').write_text(json.dumps(event,indent=2)+'\n')
 (e/'checks.json').write_text(json.dumps({'passed':all(c['passed'] for c in checks),'checks':checks},indent=2)+'\n')

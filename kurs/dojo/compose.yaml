@@ -1,0 +1,71 @@
+name: kurs-dojo
+x-django: &django
+  image: docker.io/defectdojo/defectdojo-django:3.5.400@sha256:a12f8fc37b7e2cb0b3d42d05d52f7d2dff9a8c9231f7311997f960f6e06dce29
+  environment: &django-env
+    DD_DEBUG: 'False'
+    DD_ALLOWED_HOSTS: '127.0.0.1,localhost'
+    DD_DATABASE_URL: ${DD_DATABASE_URL:?Generate the private environment first}
+    DD_CELERY_BROKER_URL: redis://valkey:6379/0
+    DD_CACHE_URL: redis://valkey:6379/1
+    DD_SECRET_KEY: ${DD_SECRET_KEY:?Generate the private environment first}
+    DD_CREDENTIAL_AES_256_KEY: ${DD_CREDENTIAL_AES_256_KEY:?Generate the private environment first}
+    DD_DATABASE_READINESS_TIMEOUT: '60'
+    DD_ASYNC_IMPORT: 'False'
+    DD_UWSGI_NUM_OF_PROCESSES: '1'
+    DD_UWSGI_NUM_OF_THREADS: '2'
+    DD_CELERY_WORKER_POOL_TYPE: solo
+    DD_CELERY_WORKER_CONCURRENCY: '1'
+  volumes: [media:/app/media]
+services:
+  postgres:
+    image: postgres:18.6-alpine@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b
+    environment:
+      PGDATA: /var/lib/postgresql/data
+      POSTGRES_DB: dojo
+      POSTGRES_USER: dojo
+      POSTGRES_PASSWORD: ${DD_DATABASE_PASSWORD:?Generate the private environment first}
+    volumes: [postgres:/var/lib/postgresql/data]
+    mem_limit: 256m
+  valkey:
+    image: valkey/valkey:9.1.2-alpine@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11
+    volumes: [valkey:/data]
+    mem_limit: 96m
+  initializer:
+    <<: *django
+    entrypoint: ['/wait-for-it.sh', 'postgres:5432', '-t', '60', '--', '/entrypoint-initializer.sh']
+    environment:
+      <<: *django-env
+      DD_ADMIN_USER: course-admin
+      DD_ADMIN_MAIL: student@example.invalid
+      DD_ADMIN_FIRST_NAME: Course
+      DD_ADMIN_LAST_NAME: Student
+      DD_ADMIN_PASSWORD: ${DD_ADMIN_PASSWORD:?Generate the private environment first}
+      DD_JIRA_WEBHOOK_SECRET: ${DD_JIRA_WEBHOOK_SECRET:?Generate the private environment first}
+      DD_INITIALIZE: 'true'
+    depends_on: [postgres]
+    mem_limit: 1024m
+  uwsgi:
+    <<: *django
+    entrypoint: ['/wait-for-it.sh', 'postgres:5432', '-t', '60', '--', '/entrypoint-uwsgi.sh']
+    depends_on:
+      initializer: {condition: service_completed_successfully}
+      valkey: {condition: service_started}
+    mem_limit: 768m
+  celeryworker:
+    <<: *django
+    entrypoint: ['/wait-for-it.sh', 'postgres:5432', '-t', '60', '--', '/entrypoint-celery-worker.sh']
+    depends_on:
+      initializer: {condition: service_completed_successfully}
+      valkey: {condition: service_started}
+    mem_limit: 512m
+  nginx:
+    image: docker.io/defectdojo/defectdojo-nginx:3.5.400@sha256:70f4deca882229ae98ea050b7d5fec0ea9fa1d0d68624ac035d1b7cdeec29f08
+    environment: {DD_UWSGI_HOST: uwsgi, DD_UWSGI_PORT: '3031'}
+    depends_on: [uwsgi]
+    ports: ['127.0.0.1:18090:8080']
+    volumes: [media:/usr/share/nginx/html/media]
+    mem_limit: 96m
+volumes:
+  postgres: {}
+  valkey: {}
+  media: {}
