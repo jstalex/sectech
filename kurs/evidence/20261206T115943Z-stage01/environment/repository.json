@@ -1,0 +1,13 @@
+{
+  "repository": "jstalex/sectech",
+  "visibility": "public",
+  "default_branch": "main",
+  "base_commit": "8ef68e81a2c46b638a16d5aaa5d59e90f96b1717",
+  "work_branch": "kurs/go-minikube-devsecops",
+  "mcp_read_write_available": true,
+  "main_protected": true,
+  "main_required_checks": [
+    "iac"
+  ],
+  "main_modified": false
+}

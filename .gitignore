@@ -1,0 +1,14 @@
+kurs/diagnostics/
+kurs/.private/
+kurs/.cache/
+kurs/.tools/
+kurs/app/bin/
+kurs/app/coverage.out
+kurs/report/rendered/
+**/.DS_Store
+**/__pycache__/
+**/.env
+**/*.key
+**/kubeconfig*
+**/etcd-snapshot*.db
+**/etcd-snapshot*.db.part

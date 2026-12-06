@@ -1,0 +1,31 @@
+{
+  "filename": "kurs.pdf",
+  "sha256": "f2d7223317f4590c315bdaa903e9fc03fc34a8677930b4d79c0846c1669d4070",
+  "pages": 17,
+  "selected_variant": [
+    4,
+    3,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    5
+  ],
+  "source_requirements_pages": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "variant_table_is_not_selected": true
+}

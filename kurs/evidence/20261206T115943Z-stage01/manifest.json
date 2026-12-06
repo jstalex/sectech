@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-06T12:03:34.676613+00:00",
+  "files": [
+    {
+      "path": "environment/assignment.json",
+      "bytes": 378,
+      "sha256": "e88275bdad8606fa88cd01d7dd926045aa5073ffd031c2d8682cd6db8340f6fb"
+    },
+    {
+      "path": "environment/git-branch.json",
+      "bytes": 295,
+      "sha256": "cefb9aed8bb8d07d17464ff71f8d4ccac15b521a5fbd97c674c05b6b7140f02a"
+    },
+    {
+      "path": "environment/git-branch.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "environment/git-branch.stdout.log",
+      "bytes": 27,
+      "sha256": "c850e572fe5961e55cc7417978b6d64994ba6b0c0953db4ed1dc92e47b7d0439"
+    },
+    {
+      "path": "environment/go-version.json",
+      "bytes": 280,
+      "sha256": "83593f612c45cbe98d170588b2db56a27654311f77b64375392c62b7347fb348"
+    },
+    {
+      "path": "environment/go-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "environment/go-version.stdout.log",
+      "bytes": 33,
+      "sha256": "c528ba02b39880f1357f51dee70e41c1ef03e3a70c7a03055c080532b9635f58"
+    },
+    {
+      "path": "environment/inventory.json",
+      "bytes": 1146,
+      "sha256": "4fe563bd48ffbdfda9898b2e355171cbe6fe3e92bd5eb7eaabdbddf983fb025b"
+    },
+    {
+      "path": "environment/minikube-version.json",
+      "bytes": 286,
+      "sha256": "009d8123ea2fe92a27831638cc6e923af24abd7b629fb641c9c681fe7347e178"
+    },
+    {
+      "path": "environment/minikube-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "environment/minikube-version.stdout.log",
+      "bytes": 75,
+      "sha256": "772d813f97b2fb7bcab10d69737ff0c82193559d501a31379b7fa16b4067fc5c"
+    },
+    {
+      "path": "environment/repository.json",
+      "bytes": 330,
+      "sha256": "d0f462ba122289475d75b9e64b598758d3220badd316243e0e47f6cbfddbcfde"
+    }
+  ]
+}

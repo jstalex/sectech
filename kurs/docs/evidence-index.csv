@@ -1,0 +1,4 @@
+requirement,stage,check,result,evidence,notes
+ENV-01,1,"Host, tools and Docker inventory",PASS,evidence/20261206T115943Z-stage01/environment/inventory.json,Read-only commands; old workloads untouched
+ENV-01,1,GitHub and branch isolation,PASS,evidence/20261206T115943Z-stage01/environment/repository.json,Dedicated course branch from main
+REP-03,1,Assignment identity and variant,PASS,evidence/20261206T115943Z-stage01/environment/assignment.json,Original PDF contains group names and remains local

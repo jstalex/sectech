@@ -1,0 +1,41 @@
+{
+  "observed_at": "20261206T115943Z",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131\n",
+  "architecture": "arm64",
+  "physical_memory_bytes": 8589934592,
+  "cpu_count": 8,
+  "tools": {
+    "go": "go version go1.27.1 darwin/arm64",
+    "minikube": "minikube version: v1.39.0\ncommit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10",
+    "helm": "v4.3.2+g8346aaa",
+    "git": "git version 2.55.0"
+  },
+  "kubectl": {
+    "major": "1",
+    "minor": "37",
+    "gitVersion": "v1.37.3",
+    "gitCommit": "f81a9c5f95912fd97b7c8aa4966301aeae84a253",
+    "gitTreeState": "clean",
+    "buildDate": "2026-11-25T10:39:40Z",
+    "goVersion": "go1.26.11",
+    "compiler": "gc",
+    "platform": "darwin/arm64"
+  },
+  "docker": {
+    "ServerVersion": "29.9.2",
+    "OperatingSystem": "Docker Desktop",
+    "Architecture": "aarch64",
+    "NCPU": 8,
+    "MemTotal": 4106539008,
+    "KernelVersion": "7.0.14-linuxkit"
+  },
+  "github_cli_installed": false,
+  "free_disk": "252 GiB",
+  "existing_minikube_profiles": [
+    "misis-ci"
+  ],
+  "existing_kind_nodes": [
+    "lab5-control-plane"
+  ],
+  "existing_resources_modified": false
+}
