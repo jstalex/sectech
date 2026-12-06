@@ -1,0 +1,28 @@
+name: Kurs release
+on:
+  push:
+    branches: ['kurs/go-minikube-devsecops']
+    paths: ['kurs/app/**', 'kurs/security/**', '.github/workflows/kurs-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kurs-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    uses: ./.github/workflows/kurs-ci.yml
+  images:
+    needs: preflight
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [gateway, auth, limiter, backend]
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    uses: jstalex/sectech/.github/workflows/kurs-builder.yml@8c9c7f311fa02129fd61493b26825e510bacd192
+    with:
+      service: ${{ matrix.service }}
