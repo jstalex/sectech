@@ -1,0 +1,151 @@
+{"Time":"2026-12-06T15:15:20.951806+03:00","Action":"start","Package":"github.com/jstalex/sectech/kurs/app/cmd/auth"}
+{"Time":"2026-12-06T15:15:20.953273+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/cmd/auth","Output":"?   \tgithub.com/jstalex/sectech/kurs/app/cmd/auth\t[no test files]\n"}
+{"Time":"2026-12-06T15:15:20.953291+03:00","Action":"start","Package":"github.com/jstalex/sectech/kurs/app/cmd/backend"}
+{"Time":"2026-12-06T15:15:20.953332+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/cmd/backend","Output":"?   \tgithub.com/jstalex/sectech/kurs/app/cmd/backend\t[no test files]\n"}
+{"Time":"2026-12-06T15:15:20.953336+03:00","Action":"skip","Package":"github.com/jstalex/sectech/kurs/app/cmd/backend","Elapsed":0}
+{"Time":"2026-12-06T15:15:20.95334+03:00","Action":"start","Package":"github.com/jstalex/sectech/kurs/app/cmd/devsetup"}
+{"Time":"2026-12-06T15:15:20.95335+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/cmd/devsetup","Output":"?   \tgithub.com/jstalex/sectech/kurs/app/cmd/devsetup\t[no test files]\n"}
+{"Time":"2026-12-06T15:15:20.953352+03:00","Action":"skip","Package":"github.com/jstalex/sectech/kurs/app/cmd/devsetup","Elapsed":0}
+{"Time":"2026-12-06T15:15:20.953357+03:00","Action":"start","Package":"github.com/jstalex/sectech/kurs/app/cmd/gateway"}
+{"Time":"2026-12-06T15:15:20.953361+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/cmd/gateway","Output":"?   \tgithub.com/jstalex/sectech/kurs/app/cmd/gateway\t[no test files]\n"}
+{"Time":"2026-12-06T15:15:20.953362+03:00","Action":"skip","Package":"github.com/jstalex/sectech/kurs/app/cmd/gateway","Elapsed":0}
+{"Time":"2026-12-06T15:15:20.953364+03:00","Action":"start","Package":"github.com/jstalex/sectech/kurs/app/cmd/limiter"}
+{"Time":"2026-12-06T15:15:20.953366+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/cmd/limiter","Output":"?   \tgithub.com/jstalex/sectech/kurs/app/cmd/limiter\t[no test files]\n"}
+{"Time":"2026-12-06T15:15:20.953367+03:00","Action":"skip","Package":"github.com/jstalex/sectech/kurs/app/cmd/limiter","Elapsed":0}
+{"Time":"2026-12-06T15:15:20.95337+03:00","Action":"start","Package":"github.com/jstalex/sectech/kurs/app/cmd/loadtest"}
+{"Time":"2026-12-06T15:15:20.953372+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/cmd/loadtest","Output":"?   \tgithub.com/jstalex/sectech/kurs/app/cmd/loadtest\t[no test files]\n"}
+{"Time":"2026-12-06T15:15:20.953373+03:00","Action":"skip","Package":"github.com/jstalex/sectech/kurs/app/cmd/loadtest","Elapsed":0}
+{"Time":"2026-12-06T15:15:20.953292+03:00","Action":"skip","Package":"github.com/jstalex/sectech/kurs/app/cmd/auth","Elapsed":0.001}
+{"Time":"2026-12-06T15:15:21.954977+03:00","Action":"start","Package":"github.com/jstalex/sectech/kurs/app/internal/service"}
+{"Time":"2026-12-06T15:15:21.955063+03:00","Action":"start","Package":"github.com/jstalex/sectech/kurs/app/internal/startup"}
+{"Time":"2026-12-06T15:15:21.955087+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/startup","Output":"?   \tgithub.com/jstalex/sectech/kurs/app/internal/startup\t[no test files]\n"}
+{"Time":"2026-12-06T15:15:21.955106+03:00","Action":"skip","Package":"github.com/jstalex/sectech/kurs/app/internal/startup","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.357622+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification"}
+{"Time":"2026-12-06T15:15:22.357776+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification","Output":"=== RUN   TestAuthLoginAndVerification\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.371034+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/valid"}
+{"Time":"2026-12-06T15:15:22.371044+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/valid","Output":"=== RUN   TestAuthLoginAndVerification/valid\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.387723+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/valid","Output":"--- PASS: TestAuthLoginAndVerification/valid (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.387748+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/valid","Elapsed":0.02}
+{"Time":"2026-12-06T15:15:22.387757+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/wrong_password"}
+{"Time":"2026-12-06T15:15:22.387761+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/wrong_password","Output":"=== RUN   TestAuthLoginAndVerification/wrong_password\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.400173+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/wrong_password","Output":"--- PASS: TestAuthLoginAndVerification/wrong_password (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.40018+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/wrong_password","Elapsed":0.01}
+{"Time":"2026-12-06T15:15:22.400185+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/unknown_user"}
+{"Time":"2026-12-06T15:15:22.400186+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/unknown_user","Output":"=== RUN   TestAuthLoginAndVerification/unknown_user\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.411538+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/unknown_user","Output":"--- PASS: TestAuthLoginAndVerification/unknown_user (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.411544+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification/unknown_user","Elapsed":0.01}
+{"Time":"2026-12-06T15:15:22.411924+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification","Output":"--- PASS: TestAuthLoginAndVerification (0.05s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.411929+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestAuthLoginAndVerification","Elapsed":0.05}
+{"Time":"2026-12-06T15:15:22.411945+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation"}
+{"Time":"2026-12-06T15:15:22.411949+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation","Output":"=== RUN   TestJWTValidation\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.422317+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/valid"}
+{"Time":"2026-12-06T15:15:22.422321+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/valid","Output":"=== RUN   TestJWTValidation/valid\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.423326+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/valid","Output":"--- PASS: TestJWTValidation/valid (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.423332+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/valid","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.423345+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/expired"}
+{"Time":"2026-12-06T15:15:22.423349+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/expired","Output":"=== RUN   TestJWTValidation/expired\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.423848+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/expired","Output":"--- PASS: TestJWTValidation/expired (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.423853+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/expired","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.423855+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/missing_expiry"}
+{"Time":"2026-12-06T15:15:22.423856+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/missing_expiry","Output":"=== RUN   TestJWTValidation/missing_expiry\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.424322+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/missing_expiry","Output":"--- PASS: TestJWTValidation/missing_expiry (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.424327+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/missing_expiry","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.424342+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_issuer"}
+{"Time":"2026-12-06T15:15:22.424345+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_issuer","Output":"=== RUN   TestJWTValidation/wrong_issuer\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.424795+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_issuer","Output":"--- PASS: TestJWTValidation/wrong_issuer (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.4248+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_issuer","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.424813+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_audience"}
+{"Time":"2026-12-06T15:15:22.424835+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_audience","Output":"=== RUN   TestJWTValidation/wrong_audience\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.425306+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_audience","Output":"--- PASS: TestJWTValidation/wrong_audience (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.425315+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_audience","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.425326+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/empty_subject"}
+{"Time":"2026-12-06T15:15:22.425328+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/empty_subject","Output":"=== RUN   TestJWTValidation/empty_subject\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.425771+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/empty_subject","Output":"--- PASS: TestJWTValidation/empty_subject (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.425778+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/empty_subject","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.425788+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/future_nbf"}
+{"Time":"2026-12-06T15:15:22.425789+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/future_nbf","Output":"=== RUN   TestJWTValidation/future_nbf\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.426278+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/future_nbf","Output":"--- PASS: TestJWTValidation/future_nbf (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.426291+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/future_nbf","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.426296+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_algorithm"}
+{"Time":"2026-12-06T15:15:22.426298+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_algorithm","Output":"=== RUN   TestJWTValidation/wrong_algorithm\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.426766+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_algorithm","Output":"--- PASS: TestJWTValidation/wrong_algorithm (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.426773+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/wrong_algorithm","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.426784+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/bad_signature"}
+{"Time":"2026-12-06T15:15:22.426786+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/bad_signature","Output":"=== RUN   TestJWTValidation/bad_signature\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.427239+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/bad_signature","Output":"--- PASS: TestJWTValidation/bad_signature (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.427242+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation/bad_signature","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.42731+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation","Output":"--- PASS: TestJWTValidation (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.427316+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestJWTValidation","Elapsed":0.02}
+{"Time":"2026-12-06T15:15:22.427326+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing"}
+{"Time":"2026-12-06T15:15:22.427328+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing","Output":"=== RUN   TestRequestParsing\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.437357+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/method"}
+{"Time":"2026-12-06T15:15:22.437361+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/method","Output":"=== RUN   TestRequestParsing/method\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.437908+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/method","Output":"--- PASS: TestRequestParsing/method (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.437912+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/method","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.437927+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/type"}
+{"Time":"2026-12-06T15:15:22.437929+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/type","Output":"=== RUN   TestRequestParsing/type\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.438186+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/type","Output":"--- PASS: TestRequestParsing/type (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.438192+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/type","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.438208+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/unknown_field"}
+{"Time":"2026-12-06T15:15:22.438209+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/unknown_field","Output":"=== RUN   TestRequestParsing/unknown_field\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.438496+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/unknown_field","Output":"--- PASS: TestRequestParsing/unknown_field (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.438513+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/unknown_field","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.438516+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/multiple_values"}
+{"Time":"2026-12-06T15:15:22.438517+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/multiple_values","Output":"=== RUN   TestRequestParsing/multiple_values\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.438811+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/multiple_values","Output":"--- PASS: TestRequestParsing/multiple_values (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.438816+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/multiple_values","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.438825+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/oversized"}
+{"Time":"2026-12-06T15:15:22.438827+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/oversized","Output":"=== RUN   TestRequestParsing/oversized\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.439451+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/oversized","Output":"--- PASS: TestRequestParsing/oversized (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.439457+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing/oversized","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.94184+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing","Output":"--- PASS: TestRequestParsing (0.51s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.941931+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestRequestParsing","Elapsed":0.51}
+{"Time":"2026-12-06T15:15:22.941946+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestLimiterConcurrencyTTLAndBound"}
+{"Time":"2026-12-06T15:15:22.94195+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestLimiterConcurrencyTTLAndBound","Output":"=== RUN   TestLimiterConcurrencyTTLAndBound\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.942521+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestLimiterConcurrencyTTLAndBound","Output":"--- PASS: TestLimiterConcurrencyTTLAndBound (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.942543+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestLimiterConcurrencyTTLAndBound","Elapsed":0}
+{"Time":"2026-12-06T15:15:22.942585+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayBalancesAndStripsCredentials"}
+{"Time":"2026-12-06T15:15:22.942592+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayBalancesAndStripsCredentials","Output":"=== RUN   TestGatewayBalancesAndStripsCredentials\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.992558+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayBalancesAndStripsCredentials","Output":"--- PASS: TestGatewayBalancesAndStripsCredentials (0.05s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:22.992593+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayBalancesAndStripsCredentials","Elapsed":0.05}
+{"Time":"2026-12-06T15:15:22.992603+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayRateLimit"}
+{"Time":"2026-12-06T15:15:22.992606+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayRateLimit","Output":"=== RUN   TestGatewayRateLimit\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.011117+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayRateLimit","Output":"--- PASS: TestGatewayRateLimit (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.011131+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayRateLimit","Elapsed":0.02}
+{"Time":"2026-12-06T15:15:23.011142+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed"}
+{"Time":"2026-12-06T15:15:23.011144+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed","Output":"=== RUN   TestGatewayDependenciesFailClosed\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.011162+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed/auth"}
+{"Time":"2026-12-06T15:15:23.011165+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed/auth","Output":"=== RUN   TestGatewayDependenciesFailClosed/auth\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.024146+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed/auth","Output":"--- PASS: TestGatewayDependenciesFailClosed/auth (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.024154+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed/auth","Elapsed":0.01}
+{"Time":"2026-12-06T15:15:23.024158+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed/limiter"}
+{"Time":"2026-12-06T15:15:23.024159+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed/limiter","Output":"=== RUN   TestGatewayDependenciesFailClosed/limiter\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.036984+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed/limiter","Output":"--- PASS: TestGatewayDependenciesFailClosed/limiter (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.036993+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed/limiter","Elapsed":0.01}
+{"Time":"2026-12-06T15:15:23.037012+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed","Output":"--- PASS: TestGatewayDependenciesFailClosed (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.037019+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayDependenciesFailClosed","Elapsed":0.03}
+{"Time":"2026-12-06T15:15:23.037024+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayTimeoutAndMetrics"}
+{"Time":"2026-12-06T15:15:23.037027+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayTimeoutAndMetrics","Output":"=== RUN   TestGatewayTimeoutAndMetrics\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.355578+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayTimeoutAndMetrics","Output":"--- PASS: TestGatewayTimeoutAndMetrics (0.32s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.355658+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestGatewayTimeoutAndMetrics","Elapsed":0.32}
+{"Time":"2026-12-06T15:15:23.355672+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualHTTP2"}
+{"Time":"2026-12-06T15:15:23.355678+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualHTTP2","Output":"=== RUN   TestActualHTTP2\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.388987+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualHTTP2","Output":"    service_test.go:351: TLS request protocol=HTTP/2.0 status=200\n"}
+{"Time":"2026-12-06T15:15:23.389433+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualHTTP2","Output":"--- PASS: TestActualHTTP2 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.389447+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualHTTP2","Elapsed":0.03}
+{"Time":"2026-12-06T15:15:23.389455+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualGRPCOverTLS"}
+{"Time":"2026-12-06T15:15:23.389458+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualGRPCOverTLS","Output":"=== RUN   TestActualGRPCOverTLS\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.417686+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualGRPCOverTLS","Output":"    service_test.go:414: gRPC over verified TLS: anonymous rejected; authenticated Check=SERVING\n"}
+{"Time":"2026-12-06T15:15:23.418374+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualGRPCOverTLS","Output":"--- PASS: TestActualGRPCOverTLS (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.418386+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestActualGRPCOverTLS","Elapsed":0.03}
+{"Time":"2026-12-06T15:15:23.418391+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestConcurrentGateway"}
+{"Time":"2026-12-06T15:15:23.418393+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestConcurrentGateway","Output":"=== RUN   TestConcurrentGateway\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.454541+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestConcurrentGateway","Output":"--- PASS: TestConcurrentGateway (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.454562+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestConcurrentGateway","Elapsed":0.04}
+{"Time":"2026-12-06T15:15:23.454567+03:00","Action":"run","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestInvalidUpstreamConfiguration"}
+{"Time":"2026-12-06T15:15:23.454568+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestInvalidUpstreamConfiguration","Output":"=== RUN   TestInvalidUpstreamConfiguration\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.45457+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestInvalidUpstreamConfiguration","Output":"--- PASS: TestInvalidUpstreamConfiguration (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:23.454572+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Test":"TestInvalidUpstreamConfiguration","Elapsed":0}
+{"Time":"2026-12-06T15:15:23.454573+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-06T15:15:24.469571+03:00","Action":"output","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Output":"ok  \tgithub.com/jstalex/sectech/kurs/app/internal/service\t2.513s\n"}
+{"Time":"2026-12-06T15:15:24.469646+03:00","Action":"pass","Package":"github.com/jstalex/sectech/kurs/app/internal/service","Elapsed":2.515}

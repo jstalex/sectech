@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-12-06T12:16:26.935149+00:00",
+  "ended_at": "2026-12-06T12:16:27.048514+00:00",
+  "cwd": "/Users/elizavetanazarova/Documents/Codex/2026-11-04/gh/kurs-repository/kurs/app",
+  "command": "go version",
+  "returncode": 0,
+  "expected_returncode": 0,
+  "passed": true
+}

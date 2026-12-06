@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/Users/elizavetanazarova/Documents/Codex/2026-11-04/gh/kurs-repository/kurs/.private/bin/loadtest",
+    "-url",
+    "http://127.0.0.1:18083/echo",
+    "-duration",
+    "3s",
+    "-concurrency",
+    "8"
+  ],
+  "cwd": "kurs/app",
+  "started_at": "2026-12-06T12:14:58.017879+00:00",
+  "ended_at": "2026-12-06T12:15:01.312445+00:00",
+  "returncode": 0
+}

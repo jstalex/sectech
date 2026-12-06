@@ -1,0 +1,19 @@
+{
+  "app/go.mod": "205a1596a3779b48b5f809711e96f2f6fb4d159939937bee80f38461cfb0bbaf",
+  "app/go.sum": "f24be16ce03dd67297ae71c6d0a0faa98168b81250b3add0f188180458128af8",
+  "app/README.md": "5a997ec03b6b9e493d2e7301f9f3d20aa34cd507d7a6dd69d25327037e24c76d",
+  "app/cmd/limiter/main.go": "afc57b7ca610a5dcabd17fa137e9f2bf7f9642d2746b6ed34117baf26a3b1b8c",
+  "app/cmd/auth/main.go": "a9b7c5859afacf82c67b40491d124a18198ea5347b23e9c83190df4697a7f3f0",
+  "app/cmd/backend/main.go": "73682be1dc6b1ea89a906d2ecbcf966c474398ce8de7658d71afad206c1730d2",
+  "app/cmd/loadtest/main.go": "cb48ec28ebf95e1b7aade29cd8c26639f93f9853b4668c1d6745e3d997eaea63",
+  "app/cmd/devsetup/main.go": "247609ccfe40ce0da01d1fdcb0e284e28b8f5ff17f96f3434bfed3cb6ab70ea8",
+  "app/cmd/gateway/main.go": "02d209c91d4c9312dcd6015c4b8f2a27d2e667d2f117bd1f15be1cb760d63edf",
+  "app/internal/service/backend.go": "503d56c71a9714d77a3f4107322902cfcbb157404eb9162dc1079278754ace8a",
+  "app/internal/service/gateway.go": "8bfec2f4e80ab1e400fbbd35c6e66500496f82f1364dde05ef516ac002bddcc2",
+  "app/internal/service/auth.go": "89035722116422faa920f4576a022bb30ee1befd821f27d571a15bad241726df",
+  "app/internal/service/grpc.go": "790c03ded62c54577fd2e7f540e0c9fa7f605b943db7afd85dcdd0cab03eff5f",
+  "app/internal/service/service_test.go": "b801cb4392402a288d9dfc540762ff979c76ba2e91d66c570c910e5dba54ade6",
+  "app/internal/service/common.go": "34b5a4e3b16215fcc5673357a9cefec732a46486e43a74786a82114d7bd63b72",
+  "app/internal/service/limiter.go": "033771ddea82906cf1b155f4a48dfcbe02e293112410e8ebe2b31d9715e943c9",
+  "app/internal/startup/run.go": "7a43d5c288e75667d0a877cd1eb4eac4352b057e8203cfaab7c13d5960d0ede4"
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "all five local service processes ready",
+    "passed": true
+  },
+  {
+    "name": "anonymous HTTP request rejected with 401",
+    "passed": true
+  },
+  {
+    "name": "login with generated private credentials succeeds",
+    "passed": true
+  },
+  {
+    "name": "authenticated request uses verified HTTPS and strips bearer",
+    "passed": true
+  },
+  {
+    "name": "authenticated request uses verified HTTPS and strips bearer",
+    "passed": true
+  },
+  {
+    "name": "authenticated request uses verified HTTPS and strips bearer",
+    "passed": true
+  },
+  {
+    "name": "authenticated request uses verified HTTPS and strips bearer",
+    "passed": true
+  },
+  {
+    "name": "round-robin reaches both replicas",
+    "passed": true
+  },
+  {
+    "name": "Prometheus exposition available",
+    "passed": true
+  },
+  {
+    "name": "backend load completes without HTTP errors",
+    "passed": true
+  },
+  {
+    "name": "gateway load completes without HTTP errors",
+    "passed": true
+  }
+]

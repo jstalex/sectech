@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-12-06T12:15:08.651237+00:00",
+  "ended_at": "2026-12-06T12:15:24.686856+00:00",
+  "cwd": "/Users/elizavetanazarova/Documents/Codex/2026-11-04/gh/kurs-repository/kurs/app",
+  "command": "go test -race -json ./... -count=1 -timeout=120s",
+  "returncode": 0,
+  "expected_returncode": 0,
+  "passed": true
+}

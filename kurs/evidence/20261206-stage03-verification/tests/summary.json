@@ -1,0 +1,22 @@
+{
+  "passed_tests_including_subtests": 31,
+  "failed_tests": [],
+  "go_files": 14,
+  "go_lines_including_tests_and_devtools": 1408,
+  "lines_by_file": {
+    "app/cmd/limiter/main.go": 5,
+    "app/cmd/auth/main.go": 5,
+    "app/cmd/backend/main.go": 5,
+    "app/cmd/loadtest/main.go": 134,
+    "app/cmd/devsetup/main.go": 94,
+    "app/cmd/gateway/main.go": 5,
+    "app/internal/service/backend.go": 21,
+    "app/internal/service/gateway.go": 228,
+    "app/internal/service/auth.go": 89,
+    "app/internal/service/grpc.go": 79,
+    "app/internal/service/service_test.go": 451,
+    "app/internal/service/common.go": 67,
+    "app/internal/service/limiter.go": 78,
+    "app/internal/startup/run.go": 147
+  }
+}

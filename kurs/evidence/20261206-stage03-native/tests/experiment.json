@@ -1,0 +1,52 @@
+{
+  "environment": "macOS ARM64, native processes, not Minikube",
+  "limiter_rps": 100000,
+  "limiter_burst": 100000,
+  "measurements": [
+    {
+      "scenario": "backend",
+      "url": "http://127.0.0.1:18083/echo",
+      "started": "2026-12-06T12:14:58Z",
+      "duration_seconds": 3.000151167,
+      "concurrency": 8,
+      "requests": 196633,
+      "success": 196633,
+      "errors": 0,
+      "rps": 65541.03078633304,
+      "p50_ms": 0.093,
+      "p95_ms": 0.243,
+      "p99_ms": 0.476,
+      "statuses": {
+        "200": 196633
+      },
+      "go": "go1.27.4",
+      "architecture": "darwin/arm64",
+      "latency_sampling": "first 200000 completed requests; deadline-cancelled requests excluded"
+    },
+    {
+      "scenario": "gateway",
+      "url": "https://localhost:18443/api/echo",
+      "started": "2026-12-06T12:15:01Z",
+      "duration_seconds": 3.000066125,
+      "concurrency": 8,
+      "requests": 23299,
+      "success": 23299,
+      "errors": 0,
+      "rps": 7766.162154175851,
+      "p50_ms": 0.942,
+      "p95_ms": 1.732,
+      "p99_ms": 2.84,
+      "statuses": {
+        "200": 23299
+      },
+      "go": "go1.27.4",
+      "architecture": "darwin/arm64",
+      "latency_sampling": "first 200000 completed requests; deadline-cancelled requests excluded"
+    }
+  ],
+  "limitations": [
+    "Short local closed-loop measurement; not a production capacity claim",
+    "Backend baseline and authenticated TLS gateway are different scenarios",
+    "Prometheus scrape server and Kubernetes checks belong to later stages"
+  ]
+}

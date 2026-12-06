@@ -2,3 +2,8 @@ requirement,stage,check,result,evidence,notes
 ENV-01,1,"Host, tools and Docker inventory",PASS,evidence/20261206T115943Z-stage01/environment/inventory.json,Read-only commands; old workloads untouched
 ENV-01,1,GitHub and branch isolation,PASS,evidence/20261206T115943Z-stage01/environment/repository.json,Dedicated course branch from main
 REP-03,1,Assignment identity and variant,PASS,evidence/20261206T115943Z-stage01/environment/assignment.json,Original PDF contains group names and remains local
+"M1-01,M1-02,M1-03,M1-04,M1-05,M1-06",3,Service tests including verified HTTP2 and gRPC TLS,PASS,evidence/20261206-stage03-verification/tests/race.stdout.log,"31 tests including subtests, no races"
+"M1-01,M1-02,M1-03,M1-07",3,Five real local service processes,PASS,evidence/20261206-stage03-native/tests/checks.json,Native macOS; Prometheus exposition only
+M1-08,3,Short authenticated gateway load,MEASURED_BELOW_TARGET,evidence/20261206-stage03-native/tests/experiment.json,"7766.2 req/s, target approximately 10000; short experiment"
+M1-09,3,Go source size,MEASURED_BELOW_TARGET,evidence/20261206-stage03-verification/tests/summary.json,"1408 lines including tests/devtools, target approximately 3000"
+M1-06,3,Static compiler checks,PASS,evidence/20261206-stage03-verification/tests/vet.json,go vet exit 0

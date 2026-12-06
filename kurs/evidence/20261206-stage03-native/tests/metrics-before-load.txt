@@ -1,0 +1,20 @@
+# HELP gateway_request_duration_seconds Request latency.
+# TYPE gateway_request_duration_seconds histogram
+gateway_request_duration_seconds_bucket{route="echo",le="0.005"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="0.01"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="0.025"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="0.05"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="0.1"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="0.25"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="0.5"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="1"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="2.5"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="5"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="10"} 5
+gateway_request_duration_seconds_bucket{route="echo",le="+Inf"} 5
+gateway_request_duration_seconds_sum{route="echo"} 0.0027641659999999998
+gateway_request_duration_seconds_count{route="echo"} 5
+# HELP gateway_requests_total Requests by bounded route and status.
+# TYPE gateway_requests_total counter
+gateway_requests_total{route="echo",status="OK"} 4
+gateway_requests_total{route="echo",status="Unauthorized"} 1

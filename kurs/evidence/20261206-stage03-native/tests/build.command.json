@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "go",
+    "build",
+    "-o",
+    "/Users/elizavetanazarova/Documents/Codex/2026-11-04/gh/kurs-repository/kurs/.private/bin",
+    "./cmd/..."
+  ],
+  "cwd": "kurs/app",
+  "started_at": "2026-12-06T12:14:53.205027+00:00",
+  "ended_at": "2026-12-06T12:14:57.236687+00:00",
+  "returncode": 0
+}

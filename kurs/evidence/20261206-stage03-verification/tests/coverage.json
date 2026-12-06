@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-12-06T12:16:04.719313+00:00",
+  "ended_at": "2026-12-06T12:16:08.820673+00:00",
+  "cwd": "/Users/elizavetanazarova/Documents/Codex/2026-11-04/gh/kurs-repository/kurs/app",
+  "command": "go test ./... -count=1 -timeout=90s -coverprofile=../evidence/20261206-stage03-verification/tests/coverage.out",
+  "returncode": 0,
+  "expected_returncode": 0,
+  "passed": true
+}

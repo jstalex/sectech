@@ -1,0 +1,19 @@
+{
+  "url": "https://localhost:18443/api/echo",
+  "started": "2026-12-06T12:15:01Z",
+  "duration_seconds": 3.000066125,
+  "concurrency": 8,
+  "requests": 23299,
+  "success": 23299,
+  "errors": 0,
+  "rps": 7766.162154175851,
+  "p50_ms": 0.942,
+  "p95_ms": 1.732,
+  "p99_ms": 2.84,
+  "statuses": {
+    "200": 23299
+  },
+  "go": "go1.27.4",
+  "architecture": "darwin/arm64",
+  "latency_sampling": "first 200000 completed requests; deadline-cancelled requests excluded"
+}

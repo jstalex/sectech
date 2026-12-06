@@ -1,0 +1,8 @@
+	github.com/jstalex/sectech/kurs/app/cmd/auth		coverage: 0.0% of statements
+	github.com/jstalex/sectech/kurs/app/cmd/backend		coverage: 0.0% of statements
+	github.com/jstalex/sectech/kurs/app/cmd/devsetup		coverage: 0.0% of statements
+	github.com/jstalex/sectech/kurs/app/cmd/gateway		coverage: 0.0% of statements
+	github.com/jstalex/sectech/kurs/app/cmd/limiter		coverage: 0.0% of statements
+	github.com/jstalex/sectech/kurs/app/cmd/loadtest		coverage: 0.0% of statements
+ok  	github.com/jstalex/sectech/kurs/app/internal/service	1.206s	coverage: 77.2% of statements
+	github.com/jstalex/sectech/kurs/app/internal/startup		coverage: 0.0% of statements

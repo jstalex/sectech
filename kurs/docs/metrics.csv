@@ -1,1 +1,3 @@
 run_id,commit_sha,metric,value,unit,method,sample_size,limitations
+20261206-stage03-native,source-files.json,backend_rps,65541.03078633304,requests/s,closed-loop 3s concurrency 8,196633,native macOS; background workloads; deadline cancellations excluded
+20261206-stage03-native,source-files.json,gateway_rps,7766.162154175851,requests/s,closed-loop 3s concurrency 8,23299,native macOS; background workloads; deadline cancellations excluded
