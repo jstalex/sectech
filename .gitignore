@@ -12,3 +12,8 @@ kurs/report/rendered/
 **/kubeconfig*
 **/etcd-snapshot*.db
 **/etcd-snapshot*.db.part
+# Full Checkov JSON is retained locally; compact summaries and hashes go to Git.
+kurs/evidence/*stage05-iac/iac/*.stdout.log
+kurs/evidence/*stage05-portable/security/iac-*.stdout.log
+kurs/evidence/*stage05-portable/security/iac-*.json
+kurs/ci-results/

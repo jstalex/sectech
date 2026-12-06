@@ -1,0 +1,33 @@
+rules:
+  - id: kurs.go.no-shell-user-input
+    languages: [go]
+    severity: ERROR
+    message: Avoid invoking a shell with dynamic command text; use a fixed executable and validated arguments.
+    pattern: exec.Command("sh", "-c", $INPUT)
+    metadata:
+      category: security
+      cwe: ["CWE-78: OS Command Injection"]
+  - id: kurs.go.no-insecure-tls
+    languages: [go]
+    severity: ERROR
+    message: TLS peer verification must remain enabled.
+    pattern: 'tls.Config{..., InsecureSkipVerify: true, ...}'
+    metadata:
+      category: security
+      cwe: ["CWE-295: Improper Certificate Validation"]
+  - id: kurs.go.no-md5
+    languages: [go]
+    severity: WARNING
+    message: MD5 is unsuitable for security-sensitive digests; use a suitable modern algorithm.
+    pattern: md5.Sum(...)
+    metadata:
+      category: security
+      cwe: ["CWE-328: Use of Weak Hash"]
+  - id: kurs.go.explicit-http-timeouts
+    languages: [go]
+    severity: WARNING
+    message: Package-level http.Get has no request timeout; use a configured client and bounded context.
+    pattern: http.Get(...)
+    metadata:
+      category: security
+      cwe: ["CWE-400: Uncontrolled Resource Consumption"]

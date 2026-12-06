@@ -1,0 +1,91 @@
+name: Kurs CI
+on:
+  push:
+    branches: ['kurs/**']
+    paths: ['kurs/**', '.github/workflows/kurs-*.yml']
+  pull_request:
+    paths: ['kurs/**', '.github/workflows/kurs-*.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kurs-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: kurs/app/go.sum
+      - name: Race tests, vet and build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/kurs/ci-results/tests"
+          cd kurs/app
+          go version | tee ../ci-results/tests/go-version.txt
+          go test -race -count=1 -coverprofile=../ci-results/tests/coverage.out -json ./... | tee ../ci-results/tests/race.jsonl
+          go vet ./... 2>&1 | tee ../ci-results/tests/vet.log
+          go build ./cmd/...
+          go tool cover -func=../ci-results/tests/coverage.out | tee ../ci-results/tests/coverage.txt
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: kurs-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: kurs/ci-results/tests/
+          retention-days: 90
+          if-no-files-found: error
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pinned scanners
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/semgrep"
+          "$RUNNER_TEMP/semgrep/bin/pip" install --disable-pip-version-check semgrep==1.183.0
+          python3 -m venv "$RUNNER_TEMP/checkov"
+          "$RUNNER_TEMP/checkov/bin/pip" install --disable-pip-version-check checkov==3.4.3
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/trivy.tar.gz" https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_Linux-64bit.tar.gz
+          printf 'c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0  %s\n' "$RUNNER_TEMP/trivy.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/trivy-bin"
+          tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP/trivy-bin" trivy
+          echo "SEMGREP=$RUNNER_TEMP/semgrep/bin/semgrep" >> "$GITHUB_ENV"
+          echo "CHECKOV=$RUNNER_TEMP/checkov/bin/checkov" >> "$GITHUB_ENV"
+          echo "TRIVY=$RUNNER_TEMP/trivy-bin/trivy" >> "$GITHUB_ENV"
+      - name: SAST, SCA, IaC and negative controls
+        env:
+          SEMGREP_SEND_METRICS: 'off'
+          SEMGREP_ENABLE_VERSION_CHECK: '0'
+        run: python3 kurs/scripts/security_checks.py --output kurs/ci-results/security
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: kurs-security-${{ github.run_id }}-${{ github.run_attempt }}
+          path: kurs/ci-results/security/
+          retention-days: 90
+          if-no-files-found: error
+  iac:
+    name: iac
+    if: always()
+    needs: [tests, security]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Required course quality gate
+        env:
+          TEST_RESULT: ${{ needs.tests.result }}
+          SECURITY_RESULT: ${{ needs.security.result }}
+        run: |
+          test "$TEST_RESULT" = success
+          test "$SECURITY_RESULT" = success

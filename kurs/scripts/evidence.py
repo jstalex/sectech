@@ -33,6 +33,7 @@ def main():
     run.add_argument('--label', required=True)
     run.add_argument('--expect-exit', type=int, default=0)
     run.add_argument('--timeout', type=int, default=120)
+    run.add_argument('--quiet', action='store_true', help='retain full logs but print only status')
     run.add_argument('command', nargs=argparse.REMAINDER)
     sub.add_parser('manifest')
     args = p.parse_args()
@@ -81,8 +82,11 @@ def main():
         'cwd': str(pathlib.Path.cwd()), 'command': shlex.join(cmd),
         'returncode': rc, 'expected_returncode': args.expect_exit,
         'passed': rc == args.expect_exit}, indent=2) + '\n')
-    print(stdout, end='')
-    print(stderr, file=sys.stderr, end='')
+    if args.quiet:
+        print(f'{args.label}: exit={rc}, expected={args.expect_exit}, passed={rc == args.expect_exit}')
+    else:
+        print(stdout, end='')
+        print(stderr, file=sys.stderr, end='')
     sys.exit(0 if rc == args.expect_exit else 1)
 
 if __name__ == '__main__':
