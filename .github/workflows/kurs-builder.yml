@@ -1,0 +1,129 @@
+name: Kurs trusted image builder
+on:
+  workflow_call:
+    inputs:
+      service:
+        type: string
+        required: true
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+jobs:
+  build:
+    if: github.repository == 'jstalex/sectech' && github.ref == 'refs/heads/kurs/go-minikube-devsecops' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate service and fix image identity
+        id: identity
+        env:
+          SERVICE: ${{ inputs.service }}
+        run: |
+          set -euo pipefail
+          case "$SERVICE" in gateway|auth|limiter|backend) ;; *) exit 2 ;; esac
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/kurs-$SERVICE"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          mkdir -p release-evidence
+          printf '%s\n' "$GITHUB_SHA" > release-evidence/source-commit.txt
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build candidate for amd64 and arm64
+        id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: kurs/app
+          build-args: SERVICE=${{ inputs.service }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: false
+          sbom: false
+          outputs: type=oci,dest=release-evidence/image.oci.tar
+          tags: ${{ steps.identity.outputs.image }}:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+      - name: Scan exact published digest and generate SBOM
+        id: scan
+        env:
+          IMAGE: ${{ steps.identity.outputs.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+          SERVICE: ${{ inputs.service }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/trivy.tar.gz" https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_Linux-64bit.tar.gz
+          printf 'c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0  %s\n' "$RUNNER_TEMP/trivy.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/trivy-bin"
+          tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP/trivy-bin" trivy
+          docker buildx imagetools inspect "$IMAGE@$DIGEST" --raw > release-evidence/image-index.json
+          for arch in amd64 arm64; do
+            manifest=$(jq -er --arg arch "$arch" '.manifests[] | select(.platform.os=="linux" and .platform.architecture==$arch) | .digest' release-evidence/image-index.json)
+            printf '%s\n' "$manifest" > "release-evidence/$arch.digest"
+            echo "${arch}_digest=$manifest" >> "$GITHUB_OUTPUT"
+            "$RUNNER_TEMP/trivy-bin/trivy" image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --platform "linux/$arch" --format json --output "release-evidence/trivy-$arch.json" "$IMAGE@$manifest"
+            "$RUNNER_TEMP/trivy-bin/trivy" image --platform "linux/$arch" --format cyclonedx --output "release-evidence/sbom-$arch.cdx.json" "$IMAGE@$manifest"
+          done
+          jq -n --arg service "$SERVICE" --arg commit "$GITHUB_SHA" --arg image "$IMAGE" --arg digest "$DIGEST" --arg run "$GITHUB_RUN_ID" '{service:$service,source_commit:$commit,image:$image,digest:$digest,run_id:$run}' > release-evidence/release.json
+      - uses: sigstore/cosign-installer@f713795cb21599bc4e5c4b58cbad1da852d7eeb9 # v3
+        with:
+          cosign-release: 'v3.1.6'
+      - name: Sign immutable candidate digest
+        env:
+          IMAGE: ${{ steps.identity.outputs.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: cosign sign --yes "$IMAGE@$DIGEST" 2>&1 | tee release-evidence/cosign-sign.log
+      - name: Generate provenance in the pinned reusable builder
+        id: provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-name: ${{ steps.identity.outputs.image }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+      - name: Preserve provenance bundle
+        env:
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: cp "$BUNDLE" release-evidence/provenance.bundle.json
+      - name: Attest the deployed architecture SBOM
+        id: sbom
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-name: ${{ steps.identity.outputs.image }}
+          subject-digest: ${{ steps.scan.outputs.arm64_digest }}
+          sbom-path: release-evidence/sbom-arm64.cdx.json
+          push-to-registry: true
+      - name: Preserve SBOM attestation
+        env:
+          BUNDLE: ${{ steps.sbom.outputs.bundle-path }}
+        run: cp "$BUNDLE" release-evidence/sbom.bundle.json
+      - name: Verify trusted provenance and reject another signer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ${{ steps.identity.outputs.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh attestation verify "oci://$IMAGE@$DIGEST" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/kurs-builder.yml" --format json > release-evidence/provenance-verify.json
+          identity='^https://github\.com/jstalex/sectech/\.github/workflows/kurs-(builder|release)\.yml@.+$'
+          cosign verify --certificate-identity-regexp "$identity" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE@$DIGEST" > release-evidence/cosign-verify.json
+          if cosign verify --certificate-identity 'https://github.com/jstalex/sectech/.github/workflows/not-authorized.yml@refs/heads/main' --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE@$DIGEST" > release-evidence/negative-signer.stdout.log 2> release-evidence/negative-signer.stderr.log; then
+            echo 'Unexpectedly accepted another signer'; exit 1
+          fi
+          grep -Ei 'identity|identities' release-evidence/negative-signer.stderr.log
+          echo 'PASS: trusted provenance and signature; unauthorized signer rejected'
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: always()
+        with:
+          name: kurs-release-${{ inputs.service }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: release-evidence/
+          retention-days: 90
+          if-no-files-found: error

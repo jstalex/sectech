@@ -1,0 +1,37 @@
+driver:
+  kind: modern_ebpf
+  modernEbpf:
+    leastPrivileged: true
+    bufSizePreset: 2
+falcoctl:
+  artifact:
+    follow:
+      enabled: false
+collectors:
+  kubernetes:
+    enabled: false
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 600m, memory: 512Mi}
+falco:
+  json_output: true
+  json_include_tags_property: true
+  time_format_iso_8601: true
+  rule_matching: all
+  buffered_outputs: false
+  syscall_event_drops:
+    actions: [log]
+customRules:
+  kurs-rules.yaml: |
+    - rule: Kurs Write protected marker
+      desc: Detect a controlled file-write scenario in an isolated test container
+      condition: >
+        evt.type in (open, openat, openat2) and evt.is_open_write=true
+        and fd.typechar=f and fd.num>=0 and fd.name=/tmp/kurs-forbidden
+        and container.id != host
+      output: >
+        Controlled protected marker write (file=%fd.name process=%proc.name
+        command=%proc.cmdline container_id=%container.id
+        pod=%k8s.pod.name namespace=%k8s.ns.name)
+      priority: WARNING
+      tags: [filesystem, kurs]
